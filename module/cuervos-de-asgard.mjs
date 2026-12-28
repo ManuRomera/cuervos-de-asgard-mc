@@ -306,15 +306,20 @@ Hooks.once("ready", async () => {
 Hooks.once("ready", () => {
   // Retransmite al DJ activo las peticiones de aplicar daño que llegan de jugadores sin
   // permiso directo sobre el objetivo (p. ej. un PJ dañando a un PNJ que no controla).
-  game.socket.on(`system.${CAMC.systemId}`, async data => {
+  // El daño y la categoría se leen del mensaje de chat, no de la petición; el remitente lo pone el servidor.
+  game.socket.on(`system.${CAMC.systemId}`, async (data, remitente) => {
     if (data?.action !== "apply-damage" || !game.user.isGM) return;
     if (game.user.id !== game.users.activeGM?.id) return;
-    const actor = await fromUuid(data.actorUuid);
-    if (!actor || typeof actor.aplicarDano !== "function") return;
-    const result = await actor.aplicarDano(data.damage, { categoria: data.categoria ?? "" });
+    const quien = game.users.get(remitente);
+    const accion = game.messages.get(data.messageId)?.getFlag(CAMC.systemId, "chatAction");
+    const damage = Math.floor(Number(accion?.total));
+    if (!quien || accion?.type !== "damage" || !(damage > 0)) return;
+    const actor = await fromUuid(String(data.actorUuid ?? ""));
+    if (!(actor instanceof Actor) || actor.pack || typeof actor.aplicarDano !== "function") return;
+    const result = await actor.aplicarDano(damage, { categoria: accion.categoria ?? "" });
     await ChatMessage.create({
       speaker: ChatMessage.getSpeaker(),
-      content: `<div class="camc-chat-card dano-aplicado"><header><strong>Daño aplicado</strong><span>vía ${data.requestedByName ?? "jugador"}</span></header><p>${actor.name}: ${result.final} Salud (${result.bruto} - protección ${result.proteccion})</p></div>`
+      content: `<div class="camc-chat-card dano-aplicado"><header><strong>Daño aplicado</strong><span>vía ${escapeHtml(quien.name)}</span></header><p>${escapeHtml(actor.name)}: ${result.final} Salud (${result.bruto} - protección ${result.proteccion})</p></div>`
     });
   });
 });
@@ -491,9 +496,7 @@ async function applyDamageFromChat(message, event) {
       game.socket.emit(`system.${CAMC.systemId}`, {
         action: "apply-damage",
         actorUuid: actor.uuid,
-        damage,
-        categoria: data.categoria ?? "",
-        requestedByName: game.user.name
+        messageId: message.id
       });
       relayed++;
     }

@@ -2,6 +2,11 @@
 
 Todos los cambios relevantes de este proyecto se documentan en este archivo.
 
+## [1.7.2] — 2026-12-28
+
+### Corregido
+- **Aplicar daño a quien no controlas ya funciona.** El botón de daño avisaba de que se enviaba al DJ, pero la petición nunca llegaba. Ahora llega, y el daño se toma de la tirada del chat: un jugador no puede inventarse la cifra.
+
 ## [1.7.1] — 2026-10-05
 
 - Añadido el botón «Créditos» en los ajustes del paquete (Manu Romera · Digital RPG Design). No cambia el juego.
