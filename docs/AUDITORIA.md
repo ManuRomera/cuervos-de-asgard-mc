@@ -10,7 +10,7 @@ Leyenda: ✅ ya estaba bien · 🔧 corregido en 1.6.0 · ➕ automatismo añadi
 
 ## 1. Lo más importante
 
-1. ✔ **El repositorio público contiene el texto íntegro del manual** en `_data/manual/manual-sections.json` (751 KB, los diez capítulos extraídos del PDF). Ningún código lo usa y el compendio «CAMC · Reglas y guía» solo lleva un resumen propio y una guía de uso, pero el fichero está en el repositorio público y en el zip de descarga. Decisión de Manu (2 oct 2026): se mantiene tal cual. Queda constancia de que es el punto de mayor riesgo con la editorial.
+1. ✔ **El repositorio público contiene el texto íntegro del manual** en `_data/manual/manual-sections.json` (751 KB, los diez capítulos extraídos del PDF). Ningún código lo usa y el compendio «CAMC · Reglas y guía» solo lleva un resumen propio y una guía de uso, pero el fichero está en el repositorio público y en el zip de descarga. Decisión de Manu (2 oct 2026): se mantiene tal cual. Queda constancia de que es el punto de mayor riesgo con la editorial. Actualización (28-12-2026): Manu declara tener permiso; el README lo recoge.
 2. 🔧 **El capítulo 7 (comunidad) no estaba implementado.** La hoja usaba un modelo propio (censo, reputación 0-10, seis recursos) que no está en el libro. Faltaban Moral/Población/Recursos, capítulos, capacidad especial, Mesa presidencial, enemigo jurado y la tabla de sucesos. Hecho.
 3. 🔧 **Los talentos eran inventados.** El libro da 21 (tres por cargo, se elige uno); el compendio traía 8 que no aparecen en él. Sustituidos, con el efecto de los que son automatizables.
 4. 🔧 **Dos fallos de cálculo que el jugador notaba**: gastar proezas hasta quedarse en 3 las volvía a llenar, y la Salud máxima de un PJ creado a mano no dependía de la FUE (se quedaba en 14).

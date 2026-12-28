@@ -10,7 +10,7 @@
   <a href="https://foundryvtt.com"><img alt="Foundry VTT V13 – V14" src="https://img.shields.io/badge/Foundry%20VTT-V13%20%E2%80%93%20V14-57d8c8?style=for-the-badge"></a>
   <a href="https://github.com/ManuRomera/cuervos-de-asgard-mc/releases"><img alt="Downloads" src="https://raw.githubusercontent.com/ManuRomera/ManuRomera/main/badges/descargas/cuervos-de-asgard-mc.svg"></a>
   <img alt="Game system" src="https://img.shields.io/badge/type-game%20system-2b3245?style=for-the-badge">
-  <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/license-MIT-2b3245?style=for-the-badge"></a>
+  <a href="LICENSE"><img alt="Licencia del código: MIT" src="https://img.shields.io/badge/c%C3%B3digo-MIT-2b3245?style=for-the-badge"></a>
 </p>
 
 > **Listo para jugar en Foundry 13.** Sigue recibiendo mejoras: haz una copia de tu mundo antes de actualizar.
@@ -122,7 +122,9 @@ Reconocimiento especial a **Jubilados de Arkham**, colaborador inestimable del p
 
 ## Aviso
 
-Este paquete es una implementación no oficial para uso en Foundry VTT. Las reglas, nombres y elementos propios de la obra pertenecen a sus titulares correspondientes. El repositorio contiene código, hojas, datos estructurados y automatizaciones para facilitar el juego en mesa virtual.
+Este paquete es una implementación no oficial para uso en Foundry VTT. Las reglas, nombres y elementos propios de la obra pertenecen a sus titulares correspondientes. El repositorio contiene código, hojas, datos estructurados y automatizaciones para facilitar el juego en mesa virtual, y también el texto del manual (`_data/manual/manual-sections.json`).
+
+El contenido del manual se incluye con permiso, según declara el autor del sistema. Ese permiso no se transmite a terceros: no autoriza a copiar, modificar ni redistribuir ese material por separado. La licencia [MIT](LICENSE) cubre solo el código.
 
 El código, las imágenes y parte de los textos de apoyo de este repositorio han sido creados o asistidos mediante herramientas de inteligencia artificial, con revisión humana posterior antes de su publicación.
 
